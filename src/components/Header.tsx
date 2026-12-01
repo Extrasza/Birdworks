@@ -56,7 +56,8 @@ export function Header({ theme, onToggleTheme }: Props) {
 
       <div className="route" aria-hidden="true">
         <div className="route__done" style={{ width: pct }} />
-        <span className="route__plane" style={{ left: pct }}>
+        {/* clamp: o avião (18px, centralizado no ponto) nunca passa da borda da tela */}
+        <span className="route__plane" style={{ left: `clamp(10px, ${pct}, calc(100% - 10px))` }}>
           <PlaneIcon size={18} />
         </span>
       </div>

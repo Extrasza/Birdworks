@@ -6,4 +6,6 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/Birdworks/',
   plugins: [react()],
+  // Libera o link de "Port Forwarding" do VS Code (dev tunnels) pra mostrar o site a alguém.
+  preview: { allowedHosts: ['.devtunnels.ms'] },
 });

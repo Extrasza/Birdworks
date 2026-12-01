@@ -49,8 +49,8 @@ export const profile = {
   // Coloque seu currículo em public/cv.pdf e troque para `${import.meta.env.BASE_URL}cv.pdf`.
   // Enquanto estiver vazio, o botão "Baixar currículo" não aparece.
   cv: '',
-  skills: ['C#','.NET','Flutter','React','AWS', 'TypeScript', 'JavaScript', 'Node.js', 'HTML/CSS', 'Git'],
-  email: 'birdworkssoftware@gmail.com', // TODO
+  skills: ['C#','.NET','Flutter','React','Unity','AWS', 'TypeScript', 'JavaScript', 'Node.js', 'HTML/CSS', 'Git', 'Docker', 'SQL'],
+  email: 'birdworkssoftware@gmail.com',
 };
 
 // Imagens dos projetos ficam em public/projetos/. Use img('arquivo.webp') pra montar o caminho.
@@ -58,113 +58,154 @@ const img = (file: string) => `${import.meta.env.BASE_URL}projetos/${file}`;
 
 /**
  * Blocos da página do voo, mostrados na ordem em que aparecem:
+ * - heading: título de seção, numerado sozinho (01, 02...)
  * - text: um parágrafo
  * - image: uma imagem larga, com legenda opcional
- * - gallery: várias imagens lado a lado (bom pra prints de celular)
+ * - split: imagem e texto lado a lado; reverse: true troca os lados
+ * - gallery: várias imagens lado a lado; phones: true mostra cada uma numa moldura de celular
  * - link: um botão para fora (loja, vídeo, artigo...)
  */
 export type Block =
+  | { type: 'heading'; title: Localized }
   | { type: 'text'; text: Localized }
   | { type: 'image'; src: string; caption?: Localized }
-  | { type: 'gallery'; images: { src: string; caption?: Localized }[] }
+  | { type: 'split'; src: string; caption?: Localized; text: Localized; reverse?: boolean }
+  | { type: 'gallery'; images: { src: string; caption?: Localized }[]; phones?: boolean }
   | { type: 'link'; label: Localized; url: string };
+
+// Etiquetas de tipo: aparecem no painel, na janelinha e na página do voo. Adicione outras à vontade.
+export const projectKinds = {
+  projeto: { pt: 'Projeto', en: 'Project' },
+  contribuicao: { pt: 'Contribuição', en: 'Contribution' },
+} satisfies Record<string, Localized>;
+
+export type ProjectKind = keyof typeof projectKinds;
 
 export type Project = {
   code: string; // número do voo
   name: string;
+  kind: ProjectKind; // etiqueta: 'projeto', 'contribuicao'...
   year: string; // ano em que o projeto "pousou" (foi concluído)
   summary: Localized; // uma frase: aparece na janelinha e no topo da página do voo
   cover: string; // imagem de capa (paisagem, ~1200x800)
   stack: string[];
   repo?: string;
+  repoLabel?: Localized; // texto do botão do código (padrão: "Código")
   live?: string;
+  liveLabel?: Localized; // texto do botão do site (padrão: "Ver ao vivo")
+  facts?: { label: Localized; value: string | Localized }[]; // ficha do voo, abaixo do título
   body: Block[];
 };
 
 export const projects: Project[] = [
   {
     code: 'BW-101',
-    name: 'Birdworks',
+    name: 'LuscaFusca',
+    kind: 'projeto',
     year: '2026',
     summary: {
-      pt: 'Este portfolio: tema de aviação, modo dia/noite e PT/EN.',
-      en: 'This portfolio: aviation theme, day/night mode and PT/EN.',
+      pt: 'Um mapa-múndi desenhado como folha de caderno, onde cada post de um criador com 210 mil seguidores vira um pin.',
+      en: 'A world map drawn like a notebook page, where every post from a creator with 210k followers becomes a pin.',
     },
-    cover: img('bw-101-capa.webp'),
-    stack: ['React', 'TypeScript', 'Vite'],
-    repo: 'https://github.com/Extrasza/Birdworks',
-    live: 'https://extrasza.github.io/Birdworks/',
+    cover: img('lusca-desk-mapa.webp'),
+    stack: ['React', 'TypeScript', 'MapLibre', 'PHP', 'MySQL'],
+    live: 'https://luscafusca.com.br',
+    liveLabel: { pt: 'Visitar luscafusca.com.br', en: 'Visit luscafusca.com.br' },
+    facts: [
+      { label: { pt: 'Cliente', en: 'Client' }, value: 'Lusca Fusca' },
+      {
+        label: { pt: 'Entrega', en: 'Scope' },
+        value: { pt: 'Design, front, back e painel', en: 'Design, front, back and dashboard' },
+      },
+    ],
     body: [
+      { type: 'heading', title: { pt: 'O desafio', en: 'The challenge' } },
       {
         type: 'text',
         text: {
-          pt: 'Texto de exemplo. Conte aqui o que o projeto é, qual problema resolve e como você chegou na solução.',
-          en: 'Sample text. Tell what the project is, what problem it solves and how you got to the solution.',
+          pt: 'O Lusca Fusca fala de arquitetura para mais de 210 mil seguidores, com posts sobre lugares do mundo inteiro. A ideia era juntar tudo num mapa: cada post vira um pin, e quem chega pelo Instagram pode explorar o conteúdo por lugar.',
+          en: 'Lusca Fusca talks about architecture to more than 210k followers, posting about places all over the world. The idea was to gather everything on a map: each post becomes a pin, and people coming from Instagram can explore the content by place.',
         },
       },
       {
         type: 'image',
-        src: img('bw-101-noite.webp'),
-        caption: { pt: 'Modo noite.', en: 'Night mode.' },
-      },
-      {
-        type: 'text',
-        text: {
-          pt: 'Outro parágrafo, se precisar. Pode alternar texto e imagem à vontade.',
-          en: 'Another paragraph if you need it. Mix text and images freely.',
+        src: img('lusca-desk-zoom.webp'),
+        caption: {
+          pt: 'De perto: ruas, rios e bairros em papel e nanquim. O post abre ao lado, sem tirar o mapa da tela.',
+          en: 'Up close: streets, rivers and neighborhoods in paper and ink. The post opens alongside, without hiding the map.',
         },
       },
+      { type: 'heading', title: { pt: 'Responsividade', en: 'Responsiveness' } },
       {
         type: 'gallery',
+        phones: true,
         images: [
-          { src: img('bw-101-celular.webp'), caption: { pt: 'Celular, dia.', en: 'Mobile, day.' } },
-          { src: img('bw-101-celular-noite.webp'), caption: { pt: 'Celular, noite.', en: 'Mobile, night.' } },
+          { src: img('lusca-cel-mapa.webp'), caption: { pt: 'Mapa', en: 'Map' } },
+          { src: img('lusca-cel-post.webp'), caption: { pt: 'Post', en: 'Post' } },
+          { src: img('lusca-cel-eventos.webp'), caption: { pt: 'Eventos', en: 'Events' } },
         ],
       },
+      { type: 'heading', title: { pt: 'Folhas sobre o mapa', en: 'Sheets over the map' } },
       {
-        type: 'link',
-        label: { pt: 'Ler sobre o processo', en: 'Read about the process' },
-        url: 'https://github.com/Extrasza/Birdworks',
-      },
-    ],
-  },
-  {
-    code: 'BW-202',
-    name: 'Projeto Exemplo',
-    year: '2025',
-    summary: {
-      pt: 'Uma frase sobre o projeto: o que é e pra quem.',
-      en: 'One sentence about the project: what it is and who it is for.',
-    },
-    cover: img('bw-202-capa.webp'),
-    stack: ['Flutter', 'AWS'],
-    body: [
-      {
-        type: 'text',
+        type: 'split',
+        src: img('lusca-desk-materias.webp'),
         text: {
-          pt: 'Descrição do projeto: qual problema resolve e o que você aprendeu fazendo.',
-          en: 'Project description: what problem it solves and what you learned building it.',
+          pt: 'Matérias e Eventos sobem como uma folha por cima do mapa, que continua visível em volta. A pessoa nunca se sente fora do site, e o Esc ou um clique fora fecham a folha.',
+          en: 'Articles and Events slide up as a sheet over the map, which stays visible around it. Visitors never feel they left the site, and Esc or a click outside closes the sheet.',
+        },
+      },
+      { type: 'heading', title: { pt: 'Bastidores', en: 'Behind the scenes' } },
+      {
+        type: 'split',
+        reverse: true,
+        src: img('lusca-desk-admin.webp'),
+        text: {
+          pt: 'Um painel com a mesma cara do site, para o cliente publicar posts, eventos e matérias sozinho. A foto aparece recortada como vai ficar no site, e a data decide sozinha se o evento é o próximo.',
+          en: 'A dashboard with the same look as the site, so the client publishes posts, events and articles on their own. Photos show cropped as they will appear, and the date alone decides whether an event is the next one.',
         },
       },
     ],
   },
   {
-    code: 'BW-303',
-    name: 'Outro Projeto',
-    year: '2024',
+    code: 'BW-201',
+    name: 'WoWAnalyzer',
+    kind: 'contribuicao',
+    year: '2026',
     summary: {
-      pt: 'Um jogo, um site pra um amigo... tudo que pousou conta.',
-      en: 'A game, a site for a friend... everything that landed counts.',
+      pt: 'Atualizei a análise da especialização Assassinato para a expansão Midnight numa ferramenta open source que ajuda jogadores de World of Warcraft a melhorar o desempenho.',
+      en: 'I updated the Assassination spec analysis for the Midnight expansion in an open source tool that helps World of Warcraft players improve their performance.',
     },
-    cover: img('bw-303-capa.webp'),
-    stack: ['C#', '.NET'],
+    cover: img('wow-capa.webp'),
+    stack: ['TypeScript', 'React'],
+    repo: 'https://github.com/WoWAnalyzer/WoWAnalyzer/pull/7797',
+    repoLabel: { pt: 'Ver pull request', en: 'View pull request' },
+    live: 'https://wowanalyzer.com',
+    liveLabel: { pt: 'Visitar wowanalyzer.com', en: 'Visit wowanalyzer.com' },
+    facts: [
+      { label: { pt: 'Projeto', en: 'Project' }, value: { pt: 'Open source · 600+ estrelas', en: 'Open source · 600+ stars' } },
+      { label: { pt: 'Status', en: 'Status' }, value: { pt: 'Mesclado em abril de 2026', en: 'Merged in April 2026' } },
+    ],
     body: [
+      { type: 'heading', title: { pt: 'Open source', en: 'Open source' } },
       {
         type: 'text',
         text: {
-          pt: 'Um projeto antigo ou concluído também conta. Mostre a evolução.',
-          en: 'Older or finished projects count too. Show your progress.',
+          pt: 'O WoWAnalyzer é um projeto open source mantido pela comunidade, com mais de 600 estrelas no GitHub. Ele lê os registros de combate de uma luta e devolve métricas e sugestões para o jogador melhorar. Contribuir com ele é trabalhar num código grande, escrito por muita gente, com revisão antes de qualquer mudança entrar.',
+          en: 'WoWAnalyzer is a community-maintained open source project with more than 600 stars on GitHub. It reads the combat logs of a fight and returns metrics and suggestions for players to improve. Contributing means working in a large codebase written by many people, with review before any change goes in.',
         },
+      },
+      { type: 'heading', title: { pt: 'O código', en: 'The code' } },
+      {
+        type: 'text',
+        text: {
+          pt: 'É escrito em TypeScript e React, e a análise de cada classe do jogo é dividida em módulos independentes. Atualizei módulos existentes e escrevi novos seguindo os padrões do projeto, e o pull request foi revisado e mesclado pelos mantenedores.',
+          en: 'It is written in TypeScript and React, and the analysis of each game class is split into independent modules. I updated existing modules and wrote new ones following the project conventions, and the pull request was reviewed and merged by the maintainers.',
+        },
+      },
+      {
+        type: 'image',
+        src: img('wow-garrote.webp'),
+        caption: { pt: 'Uma das telas de análise.', en: 'One of the analysis screens.' },
       },
     ],
   },

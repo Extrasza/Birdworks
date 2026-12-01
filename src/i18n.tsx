@@ -44,7 +44,6 @@ const ui = {
   'flight.back': { pt: 'Voltar ao painel', en: 'Back to departures' },
   'flight.flight': { pt: 'Voo', en: 'Flight' },
   'flight.landed': { pt: 'Pousou em', en: 'Landed in' },
-  'flight.next': { pt: 'Próximo voo', en: 'Next flight' },
   'flight.notFound': { pt: 'Esse voo não existe (ou foi cancelado).', en: 'This flight does not exist (or was cancelled).' },
 
   'contact.title': { pt: 'Torre de controle', en: 'Control tower' },

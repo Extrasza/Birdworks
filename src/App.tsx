@@ -6,6 +6,7 @@ import { FlightPage } from './components/FlightPage';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Sky } from './components/Sky';
+import { WipeOverlay } from './components/WipeOverlay';
 import { useTheme } from './hooks';
 import { useI18n } from './i18n';
 import { useFlightRoute } from './route';
@@ -13,7 +14,7 @@ import { useFlightRoute } from './route';
 export default function App() {
   const { theme, toggle } = useTheme();
   const { t } = useI18n();
-  const flight = useFlightRoute();
+  const { flight, wipe } = useFlightRoute();
 
   // Ao trocar de página: voo abre no topo; voltando pra home, rola até a seção do link (#projects etc.).
   useLayoutEffect(() => {
@@ -47,6 +48,7 @@ export default function App() {
           © {new Date().getFullYear()} Birdworks · <a href="#top">{t('footer.top')} ↑</a>
         </p>
       </footer>
+      {wipe && <WipeOverlay wipe={wipe} />}
     </>
   );
 }

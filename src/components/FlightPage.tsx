@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
-import { projects, type Block } from '../content';
-import { useI18n } from '../i18n';
-import { flightHref } from '../route';
-import { ArrowUpRight, PlaneIcon } from './icons';
+import { projectKinds, projects, type Block } from '../content';
+import { useI18n, type Localized } from '../i18n';
+import { ArrowUpRight } from './icons';
 
 export function FlightPage({ code }: { code: string }) {
   const { t, l } = useI18n();
   const index = projects.findIndex((p) => p.code === code);
   const project = projects[index];
-  const next = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
 
   useEffect(() => {
     if (!project) return;
@@ -30,6 +28,9 @@ export function FlightPage({ code }: { code: string }) {
     );
   }
 
+  // Títulos de seção são numerados sozinhos (01, 02...), na ordem em que aparecem.
+  let heading = 0;
+
   return (
     <article className="flight">
       <a className="flight__back" href="#projects">
@@ -39,6 +40,7 @@ export function FlightPage({ code }: { code: string }) {
       <header className="flight__head">
         <p className="kicker">
           {t('flight.flight')} {project.code} · {t('flight.landed')} {project.year}
+          <span className="kind">{l(projectKinds[project.kind])}</span>
         </p>
         <h1>{project.name}</h1>
         <p className="flight__lead">{l(project.summary)}</p>
@@ -51,59 +53,76 @@ export function FlightPage({ code }: { code: string }) {
           <div className="flight__links">
             {project.live && (
               <a className="btn btn--primary" href={project.live} target="_blank" rel="noopener noreferrer">
-                {t('projects.live')} <ArrowUpRight size={16} />
+                {project.liveLabel ? l(project.liveLabel) : t('projects.live')} <ArrowUpRight size={16} />
               </a>
             )}
             {project.repo && (
               <a className="btn btn--ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
-                {t('projects.code')} <ArrowUpRight size={16} />
+                {project.repoLabel ? l(project.repoLabel) : t('projects.code')} <ArrowUpRight size={16} />
               </a>
             )}
           </div>
         )}
       </header>
 
+      {project.facts && project.facts.length > 0 && (
+        <dl className="flight__facts">
+          {project.facts.map((f) => (
+            <div key={f.label.en}>
+              <dt className="label">{l(f.label)}</dt>
+              <dd>{text(f.value, l)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       <img className="flight__cover" src={project.cover} alt="" />
 
       <div className="flight__body">
         {project.body.map((block, i) => (
-          <FlightBlock key={i} block={block} />
+          <FlightBlock key={i} block={block} number={block.type === 'heading' ? ++heading : 0} />
         ))}
       </div>
 
-      {next && (
-        <a className="flight__next" href={flightHref(next.code)}>
-          <span className="label">{t('flight.next')}</span>
-          <span className="flight__next-row">
-            <img src={next.cover} alt="" loading="lazy" />
-            <span>
-              <strong>{next.name}</strong>
-              <span className="flight__next-code">{next.code}</span>
-            </span>
-            <PlaneIcon size={22} className="flight__next-plane" />
-          </span>
-        </a>
-      )}
     </article>
   );
 }
 
-function FlightBlock({ block }: { block: Block }) {
+const text = (value: string | Localized, l: (v: Localized) => string) => (typeof value === 'string' ? value : l(value));
+
+function FlightBlock({ block, number }: { block: Block; number: number }) {
   const { l } = useI18n();
 
   switch (block.type) {
+    case 'heading':
+      return (
+        <h2 className="flight__h2">
+          <span>{String(number).padStart(2, '0')}</span>
+          {l(block.title)}
+        </h2>
+      );
     case 'text':
       return <p className="flight__text">{l(block.text)}</p>;
     case 'image':
       return (
-        <figure className="flight__figure">
+        <figure className="flight__figure flight__figure--wide">
           <img src={block.src} alt={block.caption ? l(block.caption) : ''} loading="lazy" />
           {block.caption && <figcaption>{l(block.caption)}</figcaption>}
         </figure>
       );
+    case 'split':
+      return (
+        <div className={`flight__split${block.reverse ? ' flight__split--reverse' : ''}`}>
+          <figure className="flight__figure">
+            <img src={block.src} alt={block.caption ? l(block.caption) : ''} loading="lazy" />
+            {block.caption && <figcaption>{l(block.caption)}</figcaption>}
+          </figure>
+          <p className="flight__text">{l(block.text)}</p>
+        </div>
+      );
     case 'gallery':
       return (
-        <div className="flight__gallery">
+        <div className={`flight__gallery${block.phones ? ' flight__gallery--phones' : ''}`}>
           {block.images.map((im) => (
             <figure className="flight__figure" key={im.src}>
               <img src={im.src} alt={im.caption ? l(im.caption) : ''} loading="lazy" />
