@@ -1,7 +1,3 @@
-/**
- * Texto estilo painel de aeroporto (split-flap): cada letra "vira" quando o texto muda.
- * As letras são agrupadas por palavra, pra quebrar linha só entre palavras.
- */
 export function FlapText({ text }: { text: string }) {
   let index = 0;
   return (

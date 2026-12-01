@@ -19,7 +19,7 @@ export function ControlTower() {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
     } catch {
-      /* clipboard bloqueado: o link mailto ainda funciona */
+      // sem permissão de clipboard
     }
   };
 

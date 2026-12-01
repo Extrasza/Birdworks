@@ -7,14 +7,13 @@ import { FlapText } from './FlapText';
 import { PlaneIcon } from './icons';
 import { SectionHeading } from './SectionHeading';
 
-// Quantas tecnologias aparecem no painel antes do "+N"
 const STACK_MAX = 4;
 
 export function DeparturesBoard() {
   const { t, l } = useI18n();
   const time = useClock();
   const [active, setActive] = useState(() => getLastFlight() ?? projects[0]?.code);
-  const [swapped, setSwapped] = useState(false); // só anima a troca de imagem depois de interagir
+  const [swapped, setSwapped] = useState(false);
   const current = projects.find((p) => p.code === active) ?? projects[0];
 
   const select = (code: string) => {

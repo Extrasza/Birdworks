@@ -1,4 +1,4 @@
-// Todo o conteúdo do site fica aqui. Edite à vontade — os componentes só leem deste arquivo.
+// Textos e imagens do site. Os componentes só leem daqui.
 import type { Localized } from './i18n';
 
 export const profile = {
@@ -10,12 +10,9 @@ export const profile = {
   } as Localized,
   bio: {
    } as Localized,
-  // Cartão de embarque: código de 3 letras + nome por extenso
   from: { code: 'BRA', name: { pt: 'Brasil', en: 'Brazil' } as Localized },
   to: { code: 'WWW', name: { pt: 'Remoto', en: 'Remote' } as Localized },
-  // Canhoto do cartão: o que um RH ou cliente quer saber de cara. TODO: ajuste os valores.
-  // Cada item de `lines` vira uma linha. Use texto simples quando não precisar traduzir
-  // (ex.: nome de certificação) ou { pt, en } quando precisar.
+  // Cada item de `lines` é uma linha: string, ou { pt, en } quando precisa de tradução.
   details: [
     {
       label: { pt: 'Idiomas', en: 'Languages' },
@@ -43,28 +40,18 @@ export const profile = {
       lines: [
         { pt: 'AWS Developer Associate', en: 'AWS Developer Associate' },
         { pt: 'Game Design - SENAC', en: 'Game Design - SENAC' },
-      ], // TODO
+      ],
     },
   ] as { label: Localized; lines: (string | Localized)[] }[],
-  // Coloque seu currículo em public/cv.pdf e troque para `${import.meta.env.BASE_URL}cv.pdf`.
-  // Enquanto estiver vazio, o botão "Baixar currículo" não aparece.
+  // Currículo: coloque em public/cv.pdf e use `${import.meta.env.BASE_URL}cv.pdf`.
   cv: '',
   skills: ['C#','.NET','Flutter','React','Unity','AWS', 'TypeScript', 'JavaScript', 'Node.js', 'HTML/CSS', 'Git', 'Docker', 'SQL'],
   email: 'birdworkssoftware@gmail.com',
 };
 
-// Imagens dos projetos ficam em public/projetos/. Use img('arquivo.webp') pra montar o caminho.
+// Imagens em public/projetos/
 const img = (file: string) => `${import.meta.env.BASE_URL}projetos/${file}`;
 
-/**
- * Blocos da página do voo, mostrados na ordem em que aparecem:
- * - heading: título de seção, numerado sozinho (01, 02...)
- * - text: um parágrafo
- * - image: uma imagem larga, com legenda opcional
- * - split: imagem e texto lado a lado; reverse: true troca os lados
- * - gallery: várias imagens lado a lado; phones: true mostra cada uma numa moldura de celular
- * - link: um botão para fora (loja, vídeo, artigo...)
- */
 export type Block =
   | { type: 'heading'; title: Localized }
   | { type: 'text'; text: Localized }
@@ -73,7 +60,6 @@ export type Block =
   | { type: 'gallery'; images: { src: string; caption?: Localized }[]; phones?: boolean }
   | { type: 'link'; label: Localized; url: string };
 
-// Etiquetas de tipo: aparecem no painel, na janelinha e na página do voo. Adicione outras à vontade.
 export const projectKinds = {
   projeto: { pt: 'Projeto', en: 'Project' },
   contribuicao: { pt: 'Contribuição', en: 'Contribution' },
@@ -82,18 +68,18 @@ export const projectKinds = {
 export type ProjectKind = keyof typeof projectKinds;
 
 export type Project = {
-  code: string; // número do voo
+  code: string;
   name: string;
-  kind: ProjectKind; // etiqueta: 'projeto', 'contribuicao'...
-  year: string; // ano em que o projeto "pousou" (foi concluído)
-  summary: Localized; // uma frase: aparece na janelinha e no topo da página do voo
-  cover: string; // imagem de capa (paisagem, ~1200x800)
+  kind: ProjectKind;
+  year: string;
+  summary: Localized;
+  cover: string; // paisagem, ~1200x800
   stack: string[];
   repo?: string;
-  repoLabel?: Localized; // texto do botão do código (padrão: "Código")
+  repoLabel?: Localized;
   live?: string;
-  liveLabel?: Localized; // texto do botão do site (padrão: "Ver ao vivo")
-  facts?: { label: Localized; value: string | Localized }[]; // ficha do voo, abaixo do título
+  liveLabel?: Localized;
+  facts?: { label: Localized; value: string | Localized }[];
   body: Block[];
 };
 
@@ -215,11 +201,11 @@ export type Social = {
   label: string;
   handle: string;
   url: string;
-  freq: string; // frequência de rádio (decorativa)
+  freq: string;
 };
 
 export const socials: Social[] = [
   { label: 'GitHub', handle: '@Extrasza', url: 'https://github.com/Extrasza', freq: '118.70' },
-  { label: 'LinkedIn', handle: 'mateusatilio', url: 'https://www.linkedin.com/in/mateusatilio', freq: '121.50' }, // TODO
-  { label: 'Instagram', handle: '@birdworks.studios', url: 'https://www.instagram.com/birdworks.studios', freq: '99.80' }, // TODO
+  { label: 'LinkedIn', handle: 'mateusatilio', url: 'https://www.linkedin.com/in/mateusatilio', freq: '121.50' },
+  { label: 'Instagram', handle: '@birdworks.studios', url: 'https://www.instagram.com/birdworks.studios', freq: '99.80' },
 ];

@@ -16,7 +16,6 @@ export default function App() {
   const { t } = useI18n();
   const { flight, wipe } = useFlightRoute();
 
-  // Ao trocar de página: voo abre no topo; voltando pra home, rola até a seção do link (#projects etc.).
   useLayoutEffect(() => {
     const restore = takeScrollRestore();
     if (flight) {

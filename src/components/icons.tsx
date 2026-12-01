@@ -3,7 +3,6 @@ import logoLight from '../assets/logo-light.webp';
 
 type IconProps = { className?: string; size?: number };
 
-/** Logo com uma versão pra cada tema; o CSS mostra a certa conforme [data-theme]. */
 export function Logo({ className, size, label }: { className?: string; size?: number; label?: string }) {
   return (
     <span

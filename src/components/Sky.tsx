@@ -1,6 +1,3 @@
-// Fundo fixo: sol + nuvens de dia, lua + estrelas de noite. Tudo decorativo.
-
-// Pseudo-aleatório determinístico, pra as estrelas não mudarem a cada render.
 const rand = (seed: number) => {
   const x = Math.sin(seed * 9301 + 49297) * 233280;
   return x - Math.floor(x);

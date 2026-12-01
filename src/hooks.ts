@@ -20,7 +20,6 @@ export function useTheme() {
       }
     };
 
-    // Crossfade suave da página inteira (gradiente não anima via CSS transition).
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (typeof document.startViewTransition === 'function' && !reduced) {
       document.startViewTransition(apply);
@@ -32,7 +31,6 @@ export function useTheme() {
   return { theme, toggle };
 }
 
-/** Progresso do scroll da página, de 0 a 1. */
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
 
@@ -59,7 +57,6 @@ export function useScrollProgress() {
   return progress;
 }
 
-/** Qual seção está no meio da tela agora. */
 export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -82,7 +79,6 @@ export function useActiveSection(ids: readonly string[]) {
 
 const formatTime = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-/** Relógio HH:MM que se atualiza sozinho. */
 export function useClock() {
   const [time, setTime] = useState(formatTime);
   useEffect(() => {

@@ -28,7 +28,6 @@ export function FlightPage({ code }: { code: string }) {
     );
   }
 
-  // Títulos de seção são numerados sozinhos (01, 02...), na ordem em que aparecem.
   let heading = 0;
 
   return (
