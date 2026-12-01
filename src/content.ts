@@ -205,7 +205,7 @@ export type Social = {
 };
 
 export const socials: Social[] = [
-  { label: 'GitHub', handle: '@Extrasza', url: 'https://github.com/Extrasza', freq: '118.70' },
+  //{ label: 'GitHub', handle: '@Extrasza', url: 'https://github.com/Extrasza', freq: '118.70' },
   { label: 'LinkedIn', handle: 'mateusatilio', url: 'https://www.linkedin.com/in/mateusatilio', freq: '121.50' },
-  { label: 'Instagram', handle: '@birdworks.studios', url: 'https://www.instagram.com/birdworks.studios', freq: '99.80' },
+  { label: 'Instagram', handle: '@birdworks.studios', url: 'https://www.instagram.com/birdworks.studios', freq: '118.70' },
 ];
