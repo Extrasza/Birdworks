@@ -9,7 +9,7 @@ import { Sky } from './components/Sky';
 import { WipeOverlay } from './components/WipeOverlay';
 import { useTheme } from './hooks';
 import { useI18n } from './i18n';
-import { useFlightRoute } from './route';
+import { takeScrollRestore, useFlightRoute } from './route';
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -18,8 +18,11 @@ export default function App() {
 
   // Ao trocar de página: voo abre no topo; voltando pra home, rola até a seção do link (#projects etc.).
   useLayoutEffect(() => {
+    const restore = takeScrollRestore();
     if (flight) {
       window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (restore !== null) {
+      window.scrollTo({ top: restore, behavior: 'instant' });
     } else {
       const id = location.hash.slice(1);
       if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });

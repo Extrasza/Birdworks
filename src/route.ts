@@ -28,6 +28,21 @@ export type Wipe = {
   flight: string | null; // pra onde estamos indo (null = painel)
 };
 
+// Navegação por link do site (anima) × voltar/avançar do navegador (troca na hora).
+// No celular o gesto de voltar já tem animação própria; a cortina por cima ficava duplicada.
+let lastLinkClick = 0;
+const LINK_WINDOW = 800; // ms entre o clique no link e o hashchange
+
+// Posição da rolagem na página inicial ao sair dela, pra voltar no mesmo lugar pelo navegador.
+let homeScroll: number | null = null;
+let pendingRestore: number | null = null;
+/** Rolagem a restaurar depois de voltar pelo navegador (lida uma vez só). */
+export function takeScrollRestore() {
+  const y = pendingRestore;
+  pendingRestore = null;
+  return y;
+}
+
 /** Voo aberto na URL (ou null na página inicial) e o estado da cortina de transição. */
 export function useFlightRoute() {
   const [flight, setFlight] = useState(readFlight);
@@ -41,11 +56,17 @@ export function useFlightRoute() {
     const onChange = () => {
       const next = readFlight();
       if (next === current.current) return; // ex.: #whoami → #projects, mesma página
+      const leavingHome = current.current === null;
       current.current = next;
       if (next) lastFlight = next;
+      if (leavingHome) homeScroll = window.scrollY;
 
       clear();
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fromLink = performance.now() - lastLinkClick < LINK_WINDOW;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!fromLink || reduced) {
+        // Voltar/avançar do navegador: troca direto e devolve a rolagem de onde a pessoa estava.
+        if (!fromLink && next === null) pendingRestore = homeScroll;
         setFlight(next);
         setWipe(null);
         return;
@@ -66,9 +87,15 @@ export function useFlightRoute() {
       });
     };
 
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.('a[href^="#"]')) lastLinkClick = performance.now();
+    };
+
+    document.addEventListener('click', onClick, true);
     window.addEventListener('hashchange', onChange);
     return () => {
       clear();
+      document.removeEventListener('click', onClick, true);
       window.removeEventListener('hashchange', onChange);
     };
   }, []);

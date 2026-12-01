@@ -20,5 +20,6 @@ A logo tem uma versão por tema: [`src/assets/logo-light.webp`](src/assets/logo-
 Todo push na `main` roda o workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 Uma vez só: em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
 
-O site fica em `https://extrasza.github.io/Birdworks/`. Se mudar o nome do repo ou usar domínio
-próprio, ajuste `base` em [`vite.config.ts`](vite.config.ts).
+O site usa domínio próprio, configurado em **Settings → Pages → Custom domain**, e fica na raiz
+do domínio (`base: '/'` em [`vite.config.ts`](vite.config.ts)). Sem domínio próprio, no endereço
+`https://extrasza.github.io/Birdworks/`, a `base` teria que voltar a ser `'/Birdworks/'`.
