@@ -793,7 +793,7 @@ main {
 }
 
 .board__icon {
-  transform: rotate(45deg);
+  transform: rotate(135deg); /* avião descendo: chegada */
 }
 
 .board__clock {
