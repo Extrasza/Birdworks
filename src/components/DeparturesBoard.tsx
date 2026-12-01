@@ -1,0 +1,92 @@
+import { useState } from 'react';
+import { projects } from '../content';
+import { useClock } from '../hooks';
+import { useI18n } from '../i18n';
+import { flightHref } from '../route';
+import { FlapText } from './FlapText';
+import { PlaneIcon } from './icons';
+import { SectionHeading } from './SectionHeading';
+
+export function DeparturesBoard() {
+  const { t, l } = useI18n();
+  const time = useClock();
+  const [active, setActive] = useState(projects[0]?.code);
+  const current = projects.find((p) => p.code === active) ?? projects[0];
+
+  return (
+    <section id="projects" className="section">
+      <SectionHeading
+        index="02"
+        kicker={t('nav.projects')}
+        title={t('projects.title')}
+        subtitle={t('projects.subtitle')}
+      />
+
+      <div className="departures">
+        <div className="board">
+          <div className="board__top">
+            <span className="board__title">
+              <PlaneIcon size={20} className="board__icon" />
+              <FlapText text={t('projects.board')} />
+            </span>
+            <span className="board__clock">{time}</span>
+          </div>
+
+          <div className="board__table">
+            <div className="board__head" aria-hidden="true">
+              <span>{t('projects.col.flight')}</span>
+              <span>{t('projects.col.dest')}</span>
+              <span className="c-stack">{t('projects.col.stack')}</span>
+              <span className="c-year">{t('projects.col.year')}</span>
+            </div>
+
+            <ul className="board__rows">
+              {projects.map((p) => (
+                <li key={p.code} className={p.code === current?.code ? 'is-active' : undefined}>
+                  <a
+                    className="board__row"
+                    href={flightHref(p.code)}
+                    onMouseEnter={() => setActive(p.code)}
+                    onFocus={() => setActive(p.code)}
+                  >
+                    <span className="c-flight">
+                      <FlapText text={p.code} />
+                    </span>
+                    <span className="c-dest">
+                      <img className="c-thumb" src={p.cover} alt="" loading="lazy" />
+                      <FlapText text={p.name.toUpperCase()} />
+                    </span>
+                    <span className="c-stack">{p.stack.join(' · ')}</span>
+                    <span className="c-year">
+                      <FlapText text={p.year} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="board__hint">{t('projects.hint')}</p>
+        </div>
+
+        {current && (
+          <aside className="cabin" aria-label={t('projects.window')}>
+            <a className="porthole" href={flightHref(current.code)} tabIndex={-1} aria-hidden="true">
+              <img key={current.code} className="porthole__img" src={current.cover} alt="" />
+            </a>
+            <div className="cabin__info" key={current.code}>
+              <span className="label">
+                {current.code} · {current.year}
+              </span>
+              <strong className="cabin__name">{current.name}</strong>
+              <p className="cabin__summary">{l(current.summary)}</p>
+              <a className="btn btn--primary cabin__cta" href={flightHref(current.code)}>
+                {t('projects.view')} <PlaneIcon size={16} className="cabin__plane" />
+              </a>
+            </div>
+          </aside>
+        )}
+      </div>
+    </section>
+  );
+}
